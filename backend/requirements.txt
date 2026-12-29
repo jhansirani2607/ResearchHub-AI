@@ -1,0 +1,35 @@
+# ==============================================================================
+# ResearchHub AI - Backend Dependencies
+# ==============================================================================
+# Reuse existing venv: D:\ResearchHub-AI\backend\venv (Python 3.12.10)
+
+# --- Already installed (do not unnecessarily reinstall) ---
+pymongo==4.20.3
+dnspython==2.9.2
+python-dotenv==1.2.5
+
+# --- Phase 3: FastAPI Foundation, Validation, Auth & Tests ---
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+email-validator>=2.2.0,<3.0.0
+bcrypt>=4.2.0,<6.0.0
+PyJWT>=2.9.0,<3.0.0
+httpx>=0.27.0,<1.0.0
+pytest>=8.3.0,<9.0.0
+
+# --- Phase 4: PDF Upload, Extraction, Embeddings (CPU PyTorch) & FAISS ---
+# Note: Install CPU-only PyTorch FIRST to avoid large CUDA downloads:
+#   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python-multipart>=0.0.18,<1.0.0
+PyMuPDF>=1.24.0,<2.0.0
+numpy>=1.26.0,<3.0.0
+faiss-cpu>=1.9.0,<2.0.0
+sentence-transformers>=3.3.0,<5.0.0
+
+# --- Phases 5–12: AI (Gemini SDK + LangChain), Export (PDF/DOCX) ---
+google-genai>=1.0.0,<2.0.0
+langchain>=0.3.0,<1.0.0
+langchain-core>=0.3.0,<1.0.0
+reportlab>=4.2.0,<5.0.0
+python-docx>=1.1.0,<2.0.0
